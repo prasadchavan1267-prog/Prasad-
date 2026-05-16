@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flipkart Clone</title>
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* --- RESET & BASE STYLES --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Roboto, Arial, sans-serif;
+        }
+        body {
+            background-color: #f1f3f6;
+            color: #212121;
+        }
+
+        /* --- HEADER & NAVIGATION --- */
+        header {
+            background-color: #2874f0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            padding: 12px 0;
+        }
+        .nav-container {
+            max-width: 1248px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 20px;
+        }
+        .logo-area {
+            display: flex;
+            flex-direction: column;
+            text-decoration: none;
+            color: white;
+            font-style: italic;
+        }
+        .logo-area h1 {
+            font-size: 20px;
+            font-weight: 700;
+            line-height: 1;
+        }
+        .logo-area span {
+            font-size: 11px;
+            color: #ffe500;
+            font-weight: bold;
+        }
+
+        /* Search Bar */
+        .search-container {
+            flex-grow: 0.6;
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+        .search-container input {
+            width: 100%;
+            padding: 10px 40px 10px 16px;
+            border: none;
+            outline: none;
+            border-radius: 2px;
+            font-size: 14px;
+            box-shadow: 0 2px 4px 0 rgba(0,0,0,.23);
+        }
+        .search-container i {
+            position: absolute;
+            right: 15px;
+            color: #2874f0;
+            cursor: pointer;
+        }
+
+        /* Navigation Buttons */
+        .nav-buttons {
+            display: flex;
+            align-items: center;
+            gap: 25px;
+        }
+        .nav-btn {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 16px;
+            font-weight: 500;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 16px;
+            border-radius: 2px;
+            transition: all 0.2s;
+            text-decoration: none;
+        }
+        .nav-btn:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+        }
+        .login-btn {
+            background-color: white;
+            color: #2874f0;
+            padding: 6px 40px;
+            font-weight: 600;
+        }
+        .login-btn:hover {
+            background-color: #f0f0f0;
+            color: #2874f0;
+        }
+        .cart-badge {
+            background-color: #ff4343;
+            color: white;
+            font-size: 11px;
+            padding: 2px 6px;
+            border-radius: 50%;
+            position: relative;
+            top: -8px;
+            left: -4px;
+        }
+
+        /* --- CATEGORY BAR --- */
+        .category-bar {
+            background-color: white;
+            box-shadow: 0 1px 1px 0 rgba(0,0,0,.16);
+            padding: 10px 0;
+            margin-bottom: 15px;
+        }
+        .category-container {
+            max-width: 1248px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-around;
+            padding: 0 20px;
+        }
+        .category-item {
+            text-align: center;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 500;
+            color: #333;
+        }
+        .category-item i {
+            display: block;
+            font-size: 24px;
+            color: #2874f0;
+            margin-bottom: 5px;
+        }
+        .category-item:hover {
+            color: #2874f0;
+        }
+
+        /* --- MAIN HERO BANNER --- */
+        .banner-container {
+            max-width: 1248px;
+            margin: 0 auto 15px auto;
+            padding: 0 10px;
+        }
+        .hero-banner {
+            width: 100%;
+            background: linear-gradient(45deg, #1d2671, #c33764);
+            color: white;
+            border-radius: 4px;
+            padding: 40px;
+            text-align: center;
+            box-shadow: 0 1px 5px 0 rgba(0,0,0,.1);
+        }
+        .hero-banner h2 {
+            font-size: 32px;
+            margin-bottom: 10px;
+        }
+
+        /* --- PRODUCT SECTION --- */
+        .main-content {
+            max-width: 1248px;
+            margin: 0 auto;
+            padding: 0 10px 40px 10px;
+        }
+        .section-title {
+            background-color: white;
+            padding: 15px 20px;
+            font-size: 20px;
+            font-weight: 600;
+            border-bottom: 1px solid #f0f0f0;
+            border-top-left-radius: 4px;
+            border-top-right-radius: 4px;
+        }
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+            gap: 10px;
+            background-color: white;
+            padding: 15px;
+            border-bottom-left-radius: 4px;
+            border-bottom-right-radius: 4px;
+            box-shadow: 0 1px 5px 0 rgba(0,0,0,.1);
+        }
+        .product-card {
+            border: 1px solid #f0f0f0;
+            border-radius: 4px;
+            padding: 15px;
+            text-align: center;
+            transition: transform 0.2s, box-shadow 0.2s;
+            background: white;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+        .product-card:hover {
+            transform: scale(1.02);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        }
+        .product-image {
+            height: 150px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 15px;
+            background-color: #fdfdfd;
+            border-radius: 4px;
+        }
+        .product-image i {
+            font-size: 60px;
+            color: #555;
+        }
+        .product-name {
+            font-size: 14px;
+            font-weight: 500;
+            margin-bottom: 8px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .product-rating {
+            background-color: #388e3c;
+            color: white;
+            font-size: 12px;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-weight: 600;
+            display: inline-block;
+            margin-bottom: 8px;
+        }
+        .product-price-row {
+            margin-bottom: 12px;
+        }
+        .current-price {
+            font-size: 16px;
+            font-weight: 600;
+        }
+        .original-price {
+            font-size: 13px;
+            color: #878787;
+            text-decoration: line-through;
+            margin-left: 5px;
+        }
+        .add-to-cart-btn {
+            background-color: #ff9f00;
+            color: white;
+            border: none;
+            padding: 8px 12px;
+            font-size: 14px;
+            font-weight: 500;
+            border-radius: 2px;
+            cursor: pointer;
+            width: 100%;
+            transition: background 0.2s;
+        }
+        .add-to-cart-btn:hover {
+            background-color: #f39700;
+        }
+
+        /* --- NOTIFICATION TOAST --- */
+        #toast {
+            visibility: hidden;
+            min-width: 250px;
+            background-color: #333;
+            color: #fff;
+            text-align: center;
+            border-radius: 4px;
+            padding: 16px;
+            position: fixed;
+            z-index: 1000;
+            left: 50%;
+            bottom: 30px;
+            transform: translateX(-50%);
+            font-size: 14px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+        }
+        #toast.show {
+            visibility: visible;
+            animation: fadein 0.5s, fadeout 0.5s 2.5s;
+        }
+
+        /* Animations */
+        @keyframes fadein {
+            from { bottom: 0; opacity: 0; }
+            to { bottom: 30px; opacity: 1; }
+        }
+        @keyframes fadeout {
+            from { bottom: 30px; opacity: 1; }
+            to { bottom: 0; opacity: 0; }
+        }
+
+        /* --- RESPONSIVE ADJUSTMENTS --- */
+        @media (max-width: 768px) {
+            .nav-container {
+                flex-direction: column;
+                gap: 12px;
+            }
+            .search-container {
+                width: 100%;
+            }
+            .nav-buttons {
+                width: 100%;
+                justify-content: space-around;
+            }
+            .category-container {
+                flex-wrap: wrap;
+                gap: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 1. HEADER / NAVIGATION BAR (with functions built in) -->
+    <header>
+        <div class="nav-container">
+            <!-- Logo Section -->
+            <a href="#" class="logo-area" onclick="filterCategory('All')">
+                <h1>Flipkart</h1>
+                <span>Explore <span>Plus</span></span>
+            </a>
+
+            <!-- Functional Search Bar -->
+            <div class="search-container">
+                <input type="text" id="searchInput" placeholder="Search for products, brands and more" onkeyup="handleSearch()">
+                <i class="fa-solid fa-magnifying-glass"></i>
+            </div>
+
+            <!-- 6 Navigation Buttons with Distinct Functional Triggers -->
+            <div class="nav-buttons">
+                <!-- Button 1: Functional Login (Triggers dynamic modal prompt) -->
+                <button class="nav-btn login-btn" onclick="triggerLogin()">Login</button>
+                
+                <!-- Button 2: Become a Seller (Triggers info popup) -->
+                <button class="nav-btn" onclick="becomeSeller()"><i class="fa-solid fa-shop"></i> Seller</button>
+                
+                <!-- Button 3: More / Dropdown Simulation -->
+                <button class="nav-btn" onclick="toggleMoreMenu()"><i class="fa-solid fa-ellipsis-vertical"></i> More</button>
+                
+                <!-- Button 4: Cart Button (Keeps accurate live tally of added items) -->
+                <button class="nav-btn" onclick="viewCart()">
+                    <i class="fa-solid fa-cart-shopping"></i>
+                    Cart
+                    <span class="cart-badge" id="cartCount">0</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- 2. CATEGORY NAVIGATION BAR (Filters product rows contextually) -->
+    <nav class="category-bar">
+        <div class="category-container">
+            <!-- Button 5 & 6 inside Categories to offer deep content filtering functionality -->
+            <div class="category-item" onclick="filterCategory('All')">
+                <i class="fa-solid fa-border-all"></i> All Products
+            </div>
+            <div class="category-item" onclick="filterCategory('Electronics')">
+                <i class="fa-solid fa-laptop"></i> Electronics
+            </div>
+            <div class="category-item" onclick="filterCategory('Fashion')">
+                <i class="fa-solid fa-shirt"></i> Fashion
+            </div>
+            <div class="category-item" onclick="filterCategory('Home')">
+                <i class="fa-solid fa-couch"></i> Home & Kitchen
+            </div>
+            <div class="category-item" onclick="filterCategory('Appliances')">
+                <i class="fa-solid fa-tv"></i> Appliances
+            </div>
+        </div>
+    </nav>
+
+    <!-- 3. HERO BANNER DECK -->
+    <div class="banner-container">
+        <div class="hero-banner">
+            <h2>Big Saving Days are Live!</h2>
+            <p>Get up to 80% off on top categories. Limited time offer.</p>
+        </div>
+    </div>
+
+    <!-- 4. PRODUCT GRID VIEW CONTAINER -->
+    <main class="main-content">
+        <div class="section-title" id="gridTitle">Top Deals Discovered</div>
+        <div class="product-grid" id="productGrid">
+            <!-- Programmatically injected by JavaScript -->
+        </div>
+    </main>
+
+    <!-- Dynamic Alert Toast -->
+    <div id="toast">Item added to cart!</div>
+
+    <!-- --- JAVASCRIPT ENGINE --- -->
+    <script>
+        // Centralized Application State
+        let cartItemCount = 0;
+        
+        const productsDataset = [
+            { id: 1, name: "Premium Wireless Headphones", category: "Electronics", price: 2999, oldPrice: 5999, rating: "4.3 ✨", icon: "fa-headphones" },
+            { id: 2, name: "Smart Fitness Watch Ultra", category: "Electronics", price: 1999, oldPrice: 3999, rating: "4.1 ✨", icon: "fa-stopwatch" },
+            { id: 3, name: "Casual Slim-Fit Denim Shirt", category: "Fashion", price: 799, oldPrice: 1599, rating: "4.5 ✨", icon: "fa-shirt" },
+            { id: 4, name: "Ergonomic Office Desk Chair", category: "Home", price: 4500, oldPrice: 8999, rating: "4.2 ✨", icon: "fa-chair" },
+            { id: 5, name: "Smart LED Android TV (43 inch)", category: "Appliances", price: 21999, oldPrice: 34999, rating: "4.6 ✨", icon: "fa-tv" },
+            { id: 6, name: "Compact Air Fryer (4L)", category: "Appliances", price: 3299, oldPrice: 6999, rating: "4.4 ✨", icon: "fa-blender" },
+            { id: 7, name: "Sports Performance Running Shoes", category: "Fashion", price: 1249, oldPrice: 2499, rating: "4.0 ✨", icon: "fa-shoe-prints" },
+            { id: 8, name: "Mechanical Gaming Keyboard", category: "Electronics", price: 1599, oldPrice: 2999, rating: "4.7 ✨", icon: "fa-keyboard" }
+        ];
+
+        // Function: Render Grid UI dynamically
+        function renderProducts(products) {
+            const grid = document.getElementById('productGrid');
+            grid.innerHTML = ''; // Clean old nodes
+            
+            if(products.length === 0) {
+                grid.innerHTML = `<div style="grid-column: 1/-1; text-align:center; padding: 40px; color:#777;">No products match your criteria.</div>`;
+                return;
+            }
+
+            products.forEach(product => {
+                const card = document.createElement('div');
+                card.className = 'product-card';
+                card.innerHTML = `
+                    <div class="product-image">
+                        <i class="fa-solid ${product.icon}"></i>
+                    </div>
+                    <div>
+                        <div class="product-name" title="${product.name}">${product.name}</div>
+                        <span class="product-rating">${product.rating}</span>
+                        <div class="product-price-row">
+                            <span class="current-price">₹${product.price.toLocaleString('en-IN')}</span>
+                            <span class="original-price">₹${product.oldPrice.toLocaleString('en-IN')}</span>
+                        </div>
+                    </div>
+                    <button class="add-to-cart-btn" onclick="addToCart(${product.id})">Add to Cart</button>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        // Navigation Function 1: Handle User Login Input
+        function triggerLogin() {
+            const username = prompt("Enter your Email or Mobile Number to access your Flipkart account:");
+            if(username) {
+                showToast(`Welcome back, ${username}!`);
+                document.querySelector('.login-btn').innerText = "Hi, User";
+            }
+        }
+
+        // Navigation Function 2: Become a Seller Gateway
+        function becomeSeller() {
+            alert("Redirecting to Flipkart Seller Portal Hub...\nStart expanding your commercial reach across India today!");
+        }
+
+        // Navigation Function 3: Extra options toggle
+        function toggleMoreMenu() {
+            alert("Options Panel:\n1. Notification Preferences\n2. 24x7 Customer Support Line\n3. Advertise with us\n4. Download App");
+        }
+
+        // Navigation Function 4: Interactive Cart Readout
+        function viewCart() {
+            if(cartItemCount === 0) {
+                alert("Your shopping cart is currently empty! Explore deals to add items.");
+            } else {
+                alert(`Order Summary:\nYou have ${cartItemCount} item(s) ready in your cart.\nProceed to checkout for payment processing.`);
+            }
+        }
+
+        // Navigation Function 5: Live Filtering categories via menu tabs
+        function filterCategory(category) {
+            document.getElementById('gridTitle').innerText = category === 'All' ? "Top Deals Discovered" : `Best Choices in ${category}`;
+            if(category === 'All') {
+                renderProducts(productsDataset);
+            } else {
+                const filtered = productsDataset.filter(p => p.category === category);
+                renderProducts(filtered);
+            }
+        }
+
+        // Navigation Function 6: Intelligent live search algorithm
+        function handleSearch() {
+            const query = document.getElementById('searchInput').value.toLowerCase().trim();
+            const matchingProducts = productsDataset.filter(product => 
+                product.name.toLowerCase().includes(query) || 
+                product.category.toLowerCase().includes(query)
+            );
+            renderProducts(matchingProducts);
+        }
+
+        // System Function: Item Add Engine 
+        function addToCart(productId) {
+            cartItemCount++;
+            document.getElementById('cartCount').innerText = cartItemCount;
+            const targetProduct = productsDataset.find(p => p.id === productId);
+            showToast(`Added "${targetProduct.name}" successfully!`);
+        }
+
+        // System Function: Toast Notification Handler
+        function showToast(message) {
+            const toast = document.getElementById("toast");
+            toast.innerText = message;
+            toast.className = "show";
+            setTimeout(() => { toast.className = toast.className.replace("show", ""); }, 3000);
+        }
+
+        // Initialization Pipeline
+        window.onload = () => {
+            renderProducts(productsDataset);
+        };
+    </script>
+</body>
+</html>
